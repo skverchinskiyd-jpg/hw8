@@ -1,0 +1,40 @@
+using System;
+using System.Net;
+using System.Net.Mail;
+
+namespace HW
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            string userEmail = "skverchinskiy.d@gmail.com";
+
+            string fromEmail = "skverchinskiy.d@gmail.com";
+            string password = "czqc yupr wjub ycsv";
+
+            string dateTime = DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss");
+
+            string subject = "New enterence";
+
+            string body = $"New enterence with your password {dateTime}. If that was not you change your password";
+
+            MailMessage message = new MailMessage(fromEmail, userEmail, subject, body);
+
+            SmtpClient client = new SmtpClient("smtp.gmail.com", 587);
+            client.EnableSsl = true;
+            client.UseDefaultCredentials = false;
+            client.Credentials = new NetworkCredential(fromEmail, password);
+
+            try
+            {
+                client.Send(message);
+                Console.WriteLine("Login email sent");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+    }
+}
